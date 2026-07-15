@@ -1,0 +1,79 @@
+# =====================================================================
+# AI Movie Studio — master configuration.
+# Environment variables (STUDIO_*) override anything defined here.
+# =====================================================================
+
+comfyui:
+  url: "http://127.0.0.1:8188"
+  timeout_seconds: 600          # max wait per queued prompt
+  poll_interval_seconds: 2.0
+
+paths:
+  data_root: "."                # repository root by default
+  characters: "characters"
+  workflows: "workflows"
+  references: "assets/references"
+  datasets: "datasets"
+  loras: "loras"
+  output: "output"
+  logs: "logs"
+
+generation:
+  batch_size: 10                # images per Character Bible batch
+  width: 1024
+  height: 1024
+  steps: 28
+  cfg: 1.0                      # FLUX dev uses guidance, keep CFG at 1.0
+  guidance: 3.5                 # FluxGuidance value
+  sampler: "euler"
+  scheduler: "simple"
+  denoise: 1.0
+  seed: -1                      # -1 = random per image
+  pulid_weight: 0.9
+  ipadapter_weight: 0.55
+  target_dataset_size: 200      # stop the dataset loop at this many approved
+
+quality:
+  identity_threshold: 0.55      # min cosine similarity vs. reference centroid
+  min_face_confidence: 0.65     # InsightFace detector score
+  min_face_area_ratio: 0.02     # face bbox area / image area
+  max_faces: 1                  # more than one face -> reject
+  min_resolution: 768           # shortest side
+  insightface_model: "antelopev2"
+
+captioning:
+  model: "microsoft/Florence-2-large"
+  task: "<DETAILED_CAPTION>"
+  max_new_tokens: 256
+  prepend_trigger: true         # prefix each caption with the character trigger token
+
+training:
+  backend: "ai_toolkit"         # "ai_toolkit" | "kohya"
+  trainer_path: "/opt/ai-toolkit"
+  base_model: "black-forest-labs/FLUX.1-dev"
+  preset: "configs/training_presets/flux_lora_ai_toolkit.yaml"
+  steps: 3000
+  rank: 16
+  alpha: 16
+  learning_rate: 0.0004
+  batch_size: 1
+  resolution: 1024
+  save_every: 500
+  sample_every: 500
+
+scenes:
+  width: 1344                   # cinematic 21:9-ish default
+  height: 576
+  steps: 30
+  guidance: 3.0
+  lora_strength: 0.85
+  batch_size: 4
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  cors_origins: ["http://localhost:5173", "http://127.0.0.1:5173"]
+
+logging:
+  level: "INFO"
+  file: "logs/studio.log"

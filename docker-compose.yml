@@ -1,0 +1,66 @@
+version: "3.9"
+
+# AI Movie Studio — full stack.
+#   docker compose up comfyui api        # pipeline only
+#   docker compose up                    # pipeline + dashboard
+# Requires the NVIDIA Container Toolkit for GPU services.
+
+services:
+  comfyui:
+    image: ghcr.io/comfyanonymous/comfyui:latest-cu124
+    container_name: studio-comfyui
+    command: ["--listen", "0.0.0.0", "--port", "8188"]
+    ports:
+      - "8188:8188"
+    volumes:
+      - ./models:/root/comfy/ComfyUI/models
+      - ./workflows:/root/comfy/ComfyUI/user/default/workflows:ro
+      - ./output/comfyui:/root/comfy/ComfyUI/output
+      - ./assets:/data/assets:ro
+    environment:
+      - COMFYUI_EXTRA_ARGS=
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: studio-api
+    depends_on:
+      - comfyui
+    ports:
+      - "8000:8000"
+    environment:
+      - STUDIO_COMFYUI_URL=http://comfyui:8188
+      - STUDIO_DATA_ROOT=/data
+      - STUDIO_DATABASE_PATH=/data/studio.sqlite3
+      - STUDIO_LOG_LEVEL=INFO
+    volumes:
+      - ./:/data
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: studio-frontend
+    depends_on:
+      - api
+    ports:
+      - "5173:80"
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    restart: unless-stopped

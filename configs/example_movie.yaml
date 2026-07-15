@@ -1,0 +1,22 @@
+# Example movie script consumed by scripts/movie_pipeline.py.
+# Each shot renders `images` cinematic stills with the character's LoRA.
+
+title: The Great Fruit Adventure
+shots:
+  - character: watermelon_boy
+    environment: sunny meadow with wildflowers
+    action: running with dynamic motion
+    images: 4
+  - character: mother
+    environment: rustic kitchen interior
+    action: gazing into the distance
+    images: 4
+  - character: soldier
+    environment: desert canyon at dusk
+    action: standing still as the wind blows
+    images: 4
+  - character: watermelon_boy
+    environment: rooftop overlooking the city
+    action: reaching out a hand
+    images: 4
+    seed: 1234

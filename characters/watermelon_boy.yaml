@@ -1,0 +1,27 @@
+id: watermelon_boy
+name: Watermelon Boy
+trigger_token: wtrmlnboy
+age: 9
+gender: boy
+height: 130 cm
+body_type: round and chubby
+skin_color: light tan
+eye_color: big dark brown
+hair: short messy dark-green hair with lighter green streaks, like watermelon rind
+clothing_default: >-
+  green and dark-green striped t-shirt resembling a watermelon rind,
+  red shorts with tiny black seed dots, white sneakers
+allow_outfit_variation: false
+style: 3D Pixar-style animation, soft subsurface skin, vibrant saturated colors
+movie: The Great Fruit Adventure
+relationships:
+  mother: son of
+  soldier: protected by
+props:
+  - a half-eaten slice of watermelon
+  - a small green backpack shaped like a watermelon
+voice:
+  description: high-pitched, energetic, slightly raspy child voice
+  reference_audio: null
+identity_extra: >-
+  round cheerful face with freckles across the nose and a gap-toothed smile

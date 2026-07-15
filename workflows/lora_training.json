@@ -1,0 +1,31 @@
+{
+  "1": {
+    "class_type": "Note",
+    "_meta": { "title": "NOTE" },
+    "inputs": {
+      "text": "LoRA training inside ComfyUI requires the 'Lora-Training-in-Comfy' custom node (LarryJane491/Lora-Training-in-Comfy). The production path for AI Movie Studio is scripts/train_lora.py, which drives AI-Toolkit or Kohya directly with the presets in configs/training_presets/. This graph is provided for interactive experimentation; both paths consume the same captioned dataset under datasets/<character>/approved/."
+    }
+  },
+  "2": {
+    "class_type": "LoraTraininginComfy",
+    "_meta": { "title": "TRAINER" },
+    "inputs": {
+      "ckpt_name": "flux1-dev.safetensors",
+      "data_path": "datasets/watermelon_boy/approved",
+      "batch_size": 1,
+      "max_train_epoches": 10,
+      "save_every_n_epochs": 2,
+      "keep_tokens": 1,
+      "min_snr_gamma": 0,
+      "learning_rate_te": 0.0,
+      "unet_lr": 0.0004,
+      "network_dim": 16,
+      "network_alpha": 16,
+      "resolution_width": 1024,
+      "resolution_height": 1024,
+      "clip_skip": 1,
+      "output_name": "watermelon_boy",
+      "output_dir": "loras"
+    }
+  }
+}

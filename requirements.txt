@@ -1,0 +1,34 @@
+# --- Core ---
+pydantic>=2.7
+pydantic-settings>=2.2
+PyYAML>=6.0
+httpx>=0.27
+websocket-client>=1.7
+typer>=0.12
+rich>=13.7
+tenacity>=8.2
+
+# --- API ---
+fastapi>=0.111
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+
+# --- Quality control (InsightFace identity scoring) ---
+insightface>=0.7.3
+onnxruntime-gpu>=1.17 ; sys_platform != "darwin"
+onnxruntime>=1.17 ; sys_platform == "darwin"
+opencv-python-headless>=4.9
+numpy>=1.26
+Pillow>=10.3
+
+# --- Captioning (Florence-2) ---
+torch>=2.2
+transformers>=4.41
+accelerate>=0.30
+einops>=0.7
+timm>=0.9
+
+# --- Dev ---
+pytest>=8.0
+ruff>=0.4
+mypy>=1.10

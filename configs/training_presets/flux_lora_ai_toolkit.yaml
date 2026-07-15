@@ -1,0 +1,59 @@
+# AI-Toolkit (ostris/ai-toolkit) preset for FLUX.1-dev character LoRAs.
+# Rendered per character by studio.training.ai_toolkit — the {placeholders}
+# are filled from the character YAML and configs/config.yaml.
+
+job: extension
+config:
+  name: "{lora_name}"
+  process:
+    - type: "sd_trainer"
+      training_folder: "{output_dir}"
+      device: cuda:0
+      trigger_word: "{trigger_token}"
+      network:
+        type: "lora"
+        linear: {rank}
+        linear_alpha: {alpha}
+      save:
+        dtype: float16
+        save_every: {save_every}
+        max_step_saves_to_keep: 4
+      datasets:
+        - folder_path: "{dataset_dir}"
+          caption_ext: "txt"
+          caption_dropout_rate: 0.05
+          shuffle_tokens: false
+          cache_latents_to_disk: true
+          resolution: [512, 768, 1024]
+      train:
+        batch_size: {batch_size}
+        steps: {steps}
+        gradient_accumulation_steps: 1
+        train_unet: true
+        train_text_encoder: false
+        gradient_checkpointing: true
+        noise_scheduler: "flowmatch"
+        optimizer: "adamw8bit"
+        lr: {learning_rate}
+        ema_config:
+          use_ema: true
+          ema_decay: 0.99
+        dtype: bf16
+      model:
+        name_or_path: "{base_model}"
+        is_flux: true
+        quantize: true
+      sample:
+        sampler: "flowmatch"
+        sample_every: {sample_every}
+        width: 1024
+        height: 1024
+        prompts:
+          - "{trigger_token}, {sample_prompt}"
+        seed: 42
+        walk_seed: true
+        guidance_scale: 3.5
+        sample_steps: 20
+meta:
+  name: "{lora_name}"
+  version: "1.0"

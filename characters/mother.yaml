@@ -1,0 +1,27 @@
+id: mother
+name: Mara
+trigger_token: marafruit
+age: 36
+gender: woman
+height: 168 cm
+body_type: slender
+skin_color: warm light brown
+eye_color: hazel green
+hair: long wavy chestnut hair usually tied in a loose low bun with escaping strands
+clothing_default: >-
+  mustard-yellow knitted cardigan over a cream linen dress,
+  small silver locket necklace, flat brown leather shoes
+allow_outfit_variation: true
+style: 3D Pixar-style animation, soft subsurface skin, vibrant saturated colors
+movie: The Great Fruit Adventure
+relationships:
+  watermelon_boy: mother of
+  soldier: old friend of
+props:
+  - a wicker basket of fruit
+  - reading glasses tucked into her hair
+voice:
+  description: warm, soft mezzo voice with a gentle laugh
+  reference_audio: null
+identity_extra: >-
+  heart-shaped face, faint smile lines, a tiny beauty mark under the left eye

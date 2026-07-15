@@ -1,0 +1,45 @@
+# Kohya sd-scripts preset for FLUX.1-dev character LoRAs (flux_train_network.py).
+# Rendered per character by studio.training.kohya — {placeholders} are filled
+# from the character YAML and configs/config.yaml.
+
+[model]
+pretrained_model_name_or_path = "{base_model}"
+clip_l = "{clip_l_path}"
+t5xxl = "{t5xxl_path}"
+ae = "{ae_path}"
+
+[network]
+network_module = "networks.lora_flux"
+network_dim = {rank}
+network_alpha = {alpha}
+
+[dataset]
+train_data_dir = "{dataset_dir}"
+caption_extension = ".txt"
+resolution = "{resolution},{resolution}"
+enable_bucket = true
+min_bucket_reso = 512
+max_bucket_reso = 1536
+
+[training]
+output_dir = "{output_dir}"
+output_name = "{lora_name}"
+max_train_steps = {steps}
+train_batch_size = {batch_size}
+learning_rate = {learning_rate}
+optimizer_type = "adamw8bit"
+lr_scheduler = "constant_with_warmup"
+lr_warmup_steps = 100
+mixed_precision = "bf16"
+save_precision = "fp16"
+save_every_n_steps = {save_every}
+gradient_checkpointing = true
+cache_latents = true
+cache_latents_to_disk = true
+seed = 42
+
+[flux]
+guidance_scale = 1.0
+timestep_sampling = "shift"
+model_prediction_type = "raw"
+discrete_flow_shift = 3.1582

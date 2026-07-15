@@ -1,0 +1,115 @@
+# =====================================================================
+# Prompt templates — the ONLY place prompts are authored.
+#
+# The prompt generator composes:  identity block (from character YAML,
+# never varied) + one value from each variation pool below.
+# Identity must stay identical across a dataset; only pose, expression,
+# camera, lighting, clothing and environment change.
+# =====================================================================
+
+templates:
+  # {identity} is rendered from the character YAML; {style} from its style field.
+  dataset: >-
+    {identity}, {clothing}, {pose}, {expression},
+    {camera}, {lighting}, {environment}, {style},
+    highly detailed, sharp focus
+
+  scene: >-
+    cinematic film still of {identity}, {clothing}, {action},
+    {camera}, {lighting}, {environment}, {style},
+    film grain, dramatic composition, movie scene
+
+negative: >-
+  blurry, deformed, extra limbs, extra fingers, bad anatomy, lowres,
+  watermark, text, signature, duplicate character, mutated hands
+
+pools:
+  pose:
+    - "standing with arms relaxed at sides"
+    - "standing with hands on hips"
+    - "walking forward mid-stride"
+    - "running with dynamic motion"
+    - "sitting on the ground with knees up"
+    - "sitting on a chair, upright posture"
+    - "crouching low to the ground"
+    - "jumping mid-air"
+    - "leaning against a wall"
+    - "arms crossed over chest"
+    - "waving with one hand raised"
+    - "pointing into the distance"
+    - "looking over the shoulder"
+    - "kneeling on one knee"
+    - "stretching arms overhead"
+
+  expression:
+    - "neutral calm expression"
+    - "wide happy smile"
+    - "soft gentle smile"
+    - "laughing with eyes closed"
+    - "surprised with raised eyebrows"
+    - "curious tilted head expression"
+    - "determined focused expression"
+    - "sad downcast eyes"
+    - "angry furrowed brow"
+    - "thoughtful pensive look"
+    - "excited open-mouthed grin"
+    - "sleepy half-closed eyes"
+
+  camera:
+    - "full body shot, eye level"
+    - "medium shot, waist up"
+    - "close-up portrait, head and shoulders"
+    - "extreme close-up on the face"
+    - "three-quarter view, slightly turned"
+    - "profile view from the side"
+    - "low angle shot looking up"
+    - "high angle shot looking down"
+    - "over-the-shoulder framing"
+    - "wide establishing shot with the character small in frame"
+    - "35mm lens, shallow depth of field"
+    - "85mm portrait lens, creamy bokeh"
+
+  lighting:
+    - "soft diffused daylight"
+    - "golden hour warm sunlight"
+    - "overcast flat lighting"
+    - "dramatic rim lighting"
+    - "moody low-key lighting"
+    - "bright studio lighting"
+    - "cool blue moonlight"
+    - "warm indoor lamp light"
+    - "neon signs colorful glow"
+    - "harsh midday sun with strong shadows"
+    - "candlelight flicker"
+    - "backlit silhouette edge light"
+
+  clothing:            # used ONLY when the character allows outfit variation;
+    - "{default}"      # "{default}" expands to clothing_default from the YAML
+    - "{default}, with a light jacket"
+    - "{default}, slightly dusty and worn"
+    - "{default}, rain-soaked"
+
+  environment:
+    - "plain studio background"
+    - "sunny meadow with wildflowers"
+    - "dense green forest"
+    - "sandy beach at sunset"
+    - "busy city street"
+    - "quiet suburban neighborhood"
+    - "school playground"
+    - "cozy bedroom interior"
+    - "rustic kitchen interior"
+    - "rain-slicked night street"
+    - "rooftop overlooking the city"
+    - "desert canyon at dusk"
+    - "snowy mountain trail"
+    - "old library with tall shelves"
+    - "carnival with string lights"
+
+  action:              # scene-generator only
+    - "walking toward the camera"
+    - "gazing into the distance"
+    - "reaching out a hand"
+    - "running through the frame"
+    - "standing still as the wind blows"
+    - "turning around dramatically"

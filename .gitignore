@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Environment
+.env
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Heavy runtime artifacts (kept out of git, directories tracked via .gitkeep)
+models/**
+!models/README.md
+assets/**
+!assets/.gitkeep
+!assets/references/
+assets/references/**
+!assets/references/.gitkeep
+datasets/**
+!datasets/.gitkeep
+loras/**
+!loras/.gitkeep
+output/**
+!output/.gitkeep
+logs/**
+!logs/.gitkeep
+
+# Databases
+*.sqlite3
+*.db
+
+# OS
+.DS_Store
+Thumbs.db

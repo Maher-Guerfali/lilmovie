@@ -1,0 +1,28 @@
+id: soldier
+name: Sergeant Rell
+trigger_token: sgtrell
+age: 38
+gender: man
+height: 188 cm
+body_type: broad-shouldered muscular
+skin_color: weathered olive
+eye_color: steel gray
+hair: short buzz-cut salt-and-pepper hair with a faded scar above the left ear
+clothing_default: >-
+  worn olive-drab combat fatigues with a chest rig, dog tags,
+  scuffed black combat boots
+allow_outfit_variation: true
+style: 3D Pixar-style animation, soft subsurface skin, vibrant saturated colors
+movie: The Great Fruit Adventure
+relationships:
+  watermelon_boy: guardian of
+  mother: old friend of
+props:
+  - a dented metal canteen
+  - a folded paper map
+voice:
+  description: deep, gravelly, calm and deliberate
+  reference_audio: null
+identity_extra: >-
+  square jaw with stubble, deep-set eyes and a small notch missing
+  from the right eyebrow
