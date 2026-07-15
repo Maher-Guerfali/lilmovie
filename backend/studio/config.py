@@ -52,6 +52,9 @@ class PathsConfig(BaseModel):
 
 
 class GenerationConfig(BaseModel):
+    #: dataset workflow file; "dataset_generator_ipadapter.json" is the
+    #: PuLID-free fallback for hosts where the PuLID node pack won't load
+    workflow: str = "dataset_generator.json"
     batch_size: int = Field(10, ge=1, le=64)
     width: int = 1024
     height: int = 1024

@@ -9,7 +9,7 @@ WORKFLOWS = Path(__file__).resolve().parents[2] / "workflows"
 
 GENERATION_WORKFLOWS = [
     "flux_base.json", "character_bible.json", "dataset_generator.json",
-    "scene_generator.json", "movie_generator.json",
+    "dataset_generator_ipadapter.json", "scene_generator.json", "movie_generator.json",
 ]
 
 
@@ -28,9 +28,19 @@ def test_generation_workflows_have_patch_points(name: str) -> None:
 
 def test_character_bible_has_reference_and_identity_nodes() -> None:
     workflow = Workflow.load(WORKFLOWS / "character_bible.json")
-    for title in ("REF_IMAGE_1", "REF_IMAGE_2", "REF_IMAGE_3",
+    for title in ("REF_IMAGE_1", "REF_IMAGE_2", "REF_IMAGE_3", "REF_IMAGE_4",
                   "PULID_APPLY", "IPADAPTER_APPLY"):
         assert workflow.has(title)
+
+
+def test_ipadapter_fallback_has_no_pulid_nodes() -> None:
+    workflow = Workflow.load(WORKFLOWS / "dataset_generator_ipadapter.json")
+    assert workflow.has("IPADAPTER_APPLY") and workflow.has("REF_IMAGE_1")
+    for title in ("PULID_APPLY", "PULID_MODEL", "PULID_INSIGHTFACE", "PULID_EVACLIP"):
+        assert not workflow.has(title)
+    # the sampler must be driven by the IPAdapter-patched model
+    sampler = workflow.graph[workflow.find("SAMPLER")]
+    assert sampler["inputs"]["model"] == [workflow.find("IPADAPTER_APPLY"), 0]
 
 
 def test_scene_workflows_have_lora_slot() -> None:

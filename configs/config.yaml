@@ -19,6 +19,10 @@ paths:
   logs: "logs"
 
 generation:
+  workflow: "dataset_generator.json"   # PuLID + IPAdapter (best identity lock)
+  # workflow: "dataset_generator_ipadapter.json"  # fallback: IPAdapter only,
+  #   for hosts where the PuLID node pack fails to import; QC still enforces
+  #   identity, expect a somewhat higher rejection rate
   batch_size: 10                # images per Character Bible batch
   width: 1024
   height: 1024

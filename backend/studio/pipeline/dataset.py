@@ -97,13 +97,15 @@ class DatasetPipeline:
                         batch_size: int) -> Workflow:
         gen = self._config.generation
         workflow = Workflow.load(
-            self._config.paths.workflows / "dataset_generator.json"
+            self._config.paths.workflows / gen.workflow
         ).copy()
 
-        uploaded = [self._comfy.upload_image(p, subfolder=character.id) for p in references[:3]]
-        for index, name in enumerate(uploaded, start=1):
+        uploaded = [self._comfy.upload_image(p, subfolder=character.id) for p in references[:4]]
+        for index in range(1, 5):
+            # fill every slot the graph has; reuse the first ref when the
+            # character has fewer references than the graph has slots
+            name = uploaded[index - 1] if index <= len(uploaded) else uploaded[0]
             workflow.set_if_present(f"REF_IMAGE_{index}", "image", name)
-        # fewer than 3 refs never happens (validated above); more are ignored.
 
         workflow.set_input("PROMPT", "text", prompt_text)
         workflow.set_input("NEGATIVE", "text", negative)

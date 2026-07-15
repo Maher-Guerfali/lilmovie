@@ -136,7 +136,7 @@
         0
       ],
       "image": [
-        "24",
+        "26",
         0
       ],
       "weight": 0.9,
@@ -283,6 +283,31 @@
       "filename_prefix": "dataset",
       "images": [
         "9",
+        0
+      ]
+    }
+  },
+  "25": {
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "REF_IMAGE_4"
+    },
+    "inputs": {
+      "image": "ref_4.png"
+    }
+  },
+  "26": {
+    "class_type": "ImageBatch",
+    "_meta": {
+      "title": "REF_BATCH_B"
+    },
+    "inputs": {
+      "image1": [
+        "24",
+        0
+      ],
+      "image2": [
+        "25",
         0
       ]
     }

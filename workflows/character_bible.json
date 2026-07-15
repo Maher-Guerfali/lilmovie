@@ -1,12 +1,19 @@
 {
   "1": {
     "class_type": "UNETLoader",
-    "_meta": { "title": "UNET" },
-    "inputs": { "unet_name": "flux1-dev.safetensors", "weight_dtype": "fp8_e4m3fn" }
+    "_meta": {
+      "title": "UNET"
+    },
+    "inputs": {
+      "unet_name": "flux1-dev.safetensors",
+      "weight_dtype": "fp8_e4m3fn"
+    }
   },
   "2": {
     "class_type": "DualCLIPLoader",
-    "_meta": { "title": "CLIP" },
+    "_meta": {
+      "title": "CLIP"
+    },
     "inputs": {
       "clip_name1": "t5xxl_fp8_e4m3fn.safetensors",
       "clip_name2": "clip_l.safetensors",
@@ -15,58 +22,123 @@
   },
   "3": {
     "class_type": "VAELoader",
-    "_meta": { "title": "VAE" },
-    "inputs": { "vae_name": "ae.safetensors" }
+    "_meta": {
+      "title": "VAE"
+    },
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    }
   },
   "20": {
     "class_type": "LoadImage",
-    "_meta": { "title": "REF_IMAGE_1" },
-    "inputs": { "image": "ref_1.png" }
+    "_meta": {
+      "title": "REF_IMAGE_1"
+    },
+    "inputs": {
+      "image": "ref_1.png"
+    }
   },
   "21": {
     "class_type": "LoadImage",
-    "_meta": { "title": "REF_IMAGE_2" },
-    "inputs": { "image": "ref_2.png" }
+    "_meta": {
+      "title": "REF_IMAGE_2"
+    },
+    "inputs": {
+      "image": "ref_2.png"
+    }
   },
   "22": {
     "class_type": "LoadImage",
-    "_meta": { "title": "REF_IMAGE_3" },
-    "inputs": { "image": "ref_3.png" }
+    "_meta": {
+      "title": "REF_IMAGE_3"
+    },
+    "inputs": {
+      "image": "ref_3.png"
+    }
   },
   "23": {
     "class_type": "ImageBatch",
-    "_meta": { "title": "REF_BATCH_A" },
-    "inputs": { "image1": ["20", 0], "image2": ["21", 0] }
+    "_meta": {
+      "title": "REF_BATCH_A"
+    },
+    "inputs": {
+      "image1": [
+        "20",
+        0
+      ],
+      "image2": [
+        "21",
+        0
+      ]
+    }
   },
   "24": {
     "class_type": "ImageBatch",
-    "_meta": { "title": "REF_BATCH" },
-    "inputs": { "image1": ["23", 0], "image2": ["22", 0] }
+    "_meta": {
+      "title": "REF_BATCH"
+    },
+    "inputs": {
+      "image1": [
+        "23",
+        0
+      ],
+      "image2": [
+        "22",
+        0
+      ]
+    }
   },
   "30": {
     "class_type": "PulidFluxModelLoader",
-    "_meta": { "title": "PULID_MODEL" },
-    "inputs": { "pulid_file": "pulid_flux_v0.9.1.safetensors" }
+    "_meta": {
+      "title": "PULID_MODEL"
+    },
+    "inputs": {
+      "pulid_file": "pulid_flux_v0.9.1.safetensors"
+    }
   },
   "31": {
     "class_type": "PulidFluxInsightFaceLoader",
-    "_meta": { "title": "PULID_INSIGHTFACE" },
-    "inputs": { "provider": "CUDA" }
+    "_meta": {
+      "title": "PULID_INSIGHTFACE"
+    },
+    "inputs": {
+      "provider": "CUDA"
+    }
   },
   "32": {
     "class_type": "PulidFluxEvaClipLoader",
-    "_meta": { "title": "PULID_EVACLIP" },
+    "_meta": {
+      "title": "PULID_EVACLIP"
+    },
     "inputs": {}
   },
   "33": {
     "class_type": "ApplyPulidFlux",
-    "_meta": { "title": "PULID_APPLY" },
+    "_meta": {
+      "title": "PULID_APPLY"
+    },
     "inputs": {
-      "model": ["1", 0],
-      "pulid_flux": ["30", 0],
-      "eva_clip": ["32", 0],
-      "face_analysis": ["31", 0],
-      "image": ["24", 0],
+      "model": [
+        "1",
+        0
+      ],
+      "pulid_flux": [
+        "30",
+        0
+      ],
+      "eva_clip": [
+        "32",
+        0
+      ],
+      "face_analysis": [
+        "31",
+        0
+      ],
+      "image": [
+        "26",
+        0
+      ],
       "weight": 0.9,
       "start_at": 0.0,
       "end_at": 1.0
@@ -74,7 +146,9 @@
   },
   "40": {
     "class_type": "IPAdapterFluxLoader",
-    "_meta": { "title": "IPADAPTER_MODEL" },
+    "_meta": {
+      "title": "IPADAPTER_MODEL"
+    },
     "inputs": {
       "ipadapter": "ip-adapter-flux.bin",
       "clip_vision": "sigclip_vision_patch14_384.safetensors",
@@ -83,11 +157,22 @@
   },
   "41": {
     "class_type": "ApplyIPAdapterFlux",
-    "_meta": { "title": "IPADAPTER_APPLY" },
+    "_meta": {
+      "title": "IPADAPTER_APPLY"
+    },
     "inputs": {
-      "model": ["33", 0],
-      "ipadapter_flux": ["40", 0],
-      "image": ["20", 0],
+      "model": [
+        "33",
+        0
+      ],
+      "ipadapter_flux": [
+        "40",
+        0
+      ],
+      "image": [
+        "20",
+        0
+      ],
       "weight": 0.55,
       "start_percent": 0.0,
       "end_percent": 1.0
@@ -95,27 +180,59 @@
   },
   "4": {
     "class_type": "CLIPTextEncode",
-    "_meta": { "title": "PROMPT" },
-    "inputs": { "text": "placeholder prompt", "clip": ["2", 0] }
+    "_meta": {
+      "title": "PROMPT"
+    },
+    "inputs": {
+      "text": "placeholder prompt",
+      "clip": [
+        "2",
+        0
+      ]
+    }
   },
   "5": {
     "class_type": "CLIPTextEncode",
-    "_meta": { "title": "NEGATIVE" },
-    "inputs": { "text": "", "clip": ["2", 0] }
+    "_meta": {
+      "title": "NEGATIVE"
+    },
+    "inputs": {
+      "text": "",
+      "clip": [
+        "2",
+        0
+      ]
+    }
   },
   "6": {
     "class_type": "FluxGuidance",
-    "_meta": { "title": "GUIDANCE" },
-    "inputs": { "guidance": 3.5, "conditioning": ["4", 0] }
+    "_meta": {
+      "title": "GUIDANCE"
+    },
+    "inputs": {
+      "guidance": 3.5,
+      "conditioning": [
+        "4",
+        0
+      ]
+    }
   },
   "7": {
     "class_type": "EmptySD3LatentImage",
-    "_meta": { "title": "LATENT" },
-    "inputs": { "width": 1024, "height": 1024, "batch_size": 1 }
+    "_meta": {
+      "title": "LATENT"
+    },
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    }
   },
   "8": {
     "class_type": "KSampler",
-    "_meta": { "title": "SAMPLER" },
+    "_meta": {
+      "title": "SAMPLER"
+    },
     "inputs": {
       "seed": 0,
       "steps": 28,
@@ -123,20 +240,76 @@
       "sampler_name": "euler",
       "scheduler": "simple",
       "denoise": 1.0,
-      "model": ["41", 0],
-      "positive": ["6", 0],
-      "negative": ["5", 0],
-      "latent_image": ["7", 0]
+      "model": [
+        "41",
+        0
+      ],
+      "positive": [
+        "6",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "7",
+        0
+      ]
     }
   },
   "9": {
     "class_type": "VAEDecode",
-    "_meta": { "title": "DECODE" },
-    "inputs": { "samples": ["8", 0], "vae": ["3", 0] }
+    "_meta": {
+      "title": "DECODE"
+    },
+    "inputs": {
+      "samples": [
+        "8",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
   },
   "10": {
     "class_type": "SaveImage",
-    "_meta": { "title": "SAVE" },
-    "inputs": { "filename_prefix": "character_bible", "images": ["9", 0] }
+    "_meta": {
+      "title": "SAVE"
+    },
+    "inputs": {
+      "filename_prefix": "character_bible",
+      "images": [
+        "9",
+        0
+      ]
+    }
+  },
+  "25": {
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "REF_IMAGE_4"
+    },
+    "inputs": {
+      "image": "ref_4.png"
+    }
+  },
+  "26": {
+    "class_type": "ImageBatch",
+    "_meta": {
+      "title": "REF_BATCH_B"
+    },
+    "inputs": {
+      "image1": [
+        "24",
+        0
+      ],
+      "image2": [
+        "25",
+        0
+      ]
+    }
   }
 }
